@@ -4,18 +4,12 @@ All constants and environment-variable reads live here.
 """
 
 import os
-from pathlib import Path
-
-# ── Paths ──────────────────────────────────────────────────────────────────────
-
-BOT_DIR    = Path(__file__).parent.parent
-PERMS_FILE = BOT_DIR / "perms.json"
 
 # ── Discord ────────────────────────────────────────────────────────────────────
 
 DISCORD_TOKEN = os.environ.get("DISCORD_TOKEN", "")
 
-# Users allowed to run owner-only commands such as /addperms and /all
+# Users allowed to run owner-only server commands such as /all and /clear.
 BOT_OWNER_IDS = {
     1528054997646970930,
     1265692910020460578,

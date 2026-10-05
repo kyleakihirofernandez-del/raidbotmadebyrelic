@@ -11,13 +11,12 @@ A Python Discord bot with slash commands for messaging and channel moderation.
 
 ## Commands
 
-- `/hi` — send a configured number of messages, optionally with an image.
-- `/addperms` — grant a user access to restricted commands.
+- `/hi` — available to anyone who installs the app on their Discord profile.
 - `/pm` — send direct messages to a Discord user.
 - `/all` — send an owner-only announcement across accessible text channels.
 - `/clear` — remove messages authored by this bot from the current text channel.
 
-Keep the existing five commands unless the user asks to change them.
+`/all` and `/clear` remain owner-only. The old `/addperms` command is removed.
 
 ## Stack
 
@@ -30,11 +29,10 @@ Keep the existing five commands unless the user asks to change them.
 - `discord_bot/bot.py` — bot startup and command registration
 - `discord_bot/commands/` — slash-command implementations
 - `discord_bot/config/settings.py` — token lookup, owner IDs, and limits
-- `discord_bot/perms.json` — persisted allow-list for restricted commands
+- `discord_bot/perms.json` — retained legacy allow-list backup; no longer read
 - `discord_bot/README.md` — Discord application setup and detailed command documentation
 
 ## Gotchas
 
 - The bot needs a valid `DISCORD_TOKEN` secret and must be invited to a server before it can respond there.
-- `discord_bot/perms.json` is runtime state; preserve it when updating bot code.
 - The API server and mockup preview are separate starter artifacts and are not needed by the Discord Bot workflow.

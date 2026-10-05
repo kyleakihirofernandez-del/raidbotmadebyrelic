@@ -5,7 +5,6 @@ Commands
 ────────
   /hi <amount> <text> [speed] [photo] [image_url]
                                         Spam a message, optionally with an image
-  /addperms <user>                       Grant a user access (owner only)
   /pm <user> <text> <amount>             DM a user a number of times
   /all <msg> <amount>                    One safe announcement per text channel (owner only)
   /clear                                 Delete bot messages from the current channel (owner only)
@@ -17,11 +16,10 @@ Folder structure
     settings.py        ← all constants & env-var reads
   commands/
     hi.py              ← /hi logic
-    addperms.py        ← /addperms logic
     pm.py              ← /pm logic
     all.py             ← /all announcement logic
   utils/
-    permissions.py     ← allowed-user set + helpers
+    permissions.py     ← owner checks for admin commands
     message_utils.py   ← Discord message splitting
 
 Run
@@ -40,7 +38,6 @@ from discord import app_commands
 
 from config.settings import DISCORD_TOKEN
 import commands.hi       as cmd_hi
-import commands.addperms as cmd_addperms
 import commands.pm       as cmd_pm
 import commands.all      as cmd_all
 import commands.clear    as cmd_clear
@@ -54,7 +51,6 @@ tree    = app_commands.CommandTree(client)
 # ── Register all commands ──────────────────────────────────────────────────────
 
 cmd_hi.register(tree)
-cmd_addperms.register(tree)
 cmd_pm.register(tree)
 cmd_all.register(tree)
 cmd_clear.register(tree)
@@ -65,7 +61,7 @@ cmd_clear.register(tree)
 async def on_ready() -> None:
     await tree.sync()
     print(f"✅  Logged in as {client.user}  (ID: {client.user.id})")
-    print("    Commands: /hi  /addperms  /pm  /all  /clear")
+    print("    Commands: /hi  /pm  /all  /clear")
 
 # ── Entry point ────────────────────────────────────────────────────────────────
 

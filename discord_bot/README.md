@@ -1,11 +1,10 @@
 # Discord Bot
 
-A Discord bot with five slash commands:
+A Discord bot with four slash commands:
 
 | Command | Description | Who can use it |
 |---|---|---|
-| `/hi <amount> <text> [speed] [photo] [image_url]` | Send a message repeatedly, optionally with an image | Owners + allowed users |
-| `/addperms <user>` | Grant access to restricted commands | Bot owners only |
+| `/hi <amount> <text> [speed] [photo] [image_url]` | Send a message repeatedly, optionally with an image | Anyone who installs the app on their profile |
 | `/pm <user> <text> <amount>` | Send repeated direct messages | Anyone |
 | `/all <msg> <amount>` | One safe announcement per accessible text channel | Bot owners only |
 | `/clear` | Delete bot-authored messages from the current text channel | Bot owners only |
@@ -22,13 +21,7 @@ Each message can optionally include one image.
 - `photo`: optional Discord image attachment
 - `image_url`: optional `http://` or `https://` image URL
 - Use either `photo` or `image_url`, not both.
-- Bot owners and users added with `/addperms` can use it.
-
-### `/addperms <user>`
-
-Adds a Discord user to the allowed list for restricted commands. Only bot
-owners configured in `config/settings.py` can run this command. Permissions
-are saved in `perms.json`.
+- Anyone who installs the app on their Discord profile can use this command.
 
 ### `/pm <user> <text> <amount>`
 
@@ -75,6 +68,7 @@ Use **OAuth2 → URL Generator**:
 
 Guild installation is required for `/all` and `/clear`, because they need
 server channel access and permissions to post or manage messages.
+`/all` and `/clear` remain limited to the configured bot owners.
 
 ### Run
 
@@ -93,13 +87,12 @@ discord_bot/
 │   └── settings.py         # Constants and environment-variable reads
 ├── commands/
 │   ├── hi.py               # /hi
-│   ├── addperms.py         # /addperms
 │   ├── pm.py               # /pm
 │   ├── all.py              # /all safe announcement
 │   └── clear.py            # /clear bot-message cleanup
 ├── utils/
-│   └── permissions.py      # Allowed-user storage and checks
-├── perms.json              # Persisted allowed-user IDs
+│   └── permissions.py      # Owner checks for restricted server commands
+├── perms.json              # Legacy allow-list backup; no longer read
 └── README.md               # This file
 ```
 

@@ -1,7 +1,7 @@
 """
 commands/hi.py — /hi slash command.
 Sends a message repeatedly with a configurable delay.
-Requires bot-owner or explicit /addperms grant.
+Available to users who install the app on their Discord profile.
 """
 
 import asyncio
@@ -15,7 +15,6 @@ from config.settings import (
     SPEED_MIN, SPEED_DEFAULT,
     MAX_FOLLOWUPS,
 )
-from utils.permissions import is_allowed
 
 
 def register(tree: app_commands.CommandTree) -> None:
@@ -42,14 +41,6 @@ def register(tree: app_commands.CommandTree) -> None:
         photo: discord.Attachment | None = None,
         image_url: str | None = None,
     ) -> None:
-
-        # ── Permission check ──────────────────────────────────────────────────
-        if not is_allowed(interaction):
-            await interaction.response.send_message(
-                "🚫 You don't have permission to use `/hi`.",
-                ephemeral=True,
-            )
-            return
 
         # ── Input validation ──────────────────────────────────────────────────
         if not (AMOUNT_MIN <= amount <= AMOUNT_MAX):
