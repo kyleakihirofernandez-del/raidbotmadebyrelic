@@ -1,0 +1,8 @@
+[project]
+name = "s3lfbotmadebyvoid"
+version = "0.1.0"
+description = "Discord bot with slash commands for utility and moderation workflows"
+requires-python = ">=3.11"
+dependencies = [
+    "discord-py>=2.7.1",
+]
