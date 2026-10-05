@@ -1,10 +1,11 @@
 # Discord Bot
 
-A Discord bot with four slash commands:
+A Discord bot with five slash commands:
 
 | Command | Description | Who can use it |
 |---|---|---|
 | `/hi <amount> <text> [speed] [photo] [image_url]` | Send a message repeatedly, optionally with an image | Anyone who installs the app on their profile |
+| `/blank` | Send the same visually blank message five times | Anyone who installs the app on their profile |
 | `/pm <user> <text> <amount>` | Send repeated direct messages | Anyone |
 | `/all <msg> <amount>` | One safe announcement per accessible text channel | Bot owners only |
 | `/clear` | Delete bot-authored messages from the current text channel | Bot owners only |
@@ -22,6 +23,12 @@ Each message can optionally include one image.
 - `image_url`: optional `http://` or `https://` image URL
 - Use either `photo` or `image_url`, not both.
 - Anyone who installs the app on their Discord profile can use this command.
+
+### `/blank`
+
+Sends the same fixed payload five times: a left-to-right mark, a space, then
+1,000 Hangul filler characters (`U+3164`). Each message is 1,002 characters.
+Anyone who installs the app on their Discord profile can use this command.
 
 ### `/pm <user> <text> <amount>`
 

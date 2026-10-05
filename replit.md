@@ -12,6 +12,7 @@ A Python Discord bot with slash commands for messaging and channel moderation.
 ## Commands
 
 - `/hi` — available to anyone who installs the app on their Discord profile.
+- `/blank` — send the same visually blank message five times; profile installs are supported.
 - `/pm` — send direct messages to a Discord user.
 - `/all` — send an owner-only announcement across accessible text channels.
 - `/clear` — remove messages authored by this bot from the current text channel.
